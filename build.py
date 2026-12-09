@@ -1788,8 +1788,7 @@ def convert_section(p):
         links = ""
         if it.get("mock"):
             links += f'<a class="btn ghost" href="{it["mock"]}" target="_blank" rel="noopener">Original mockup</a>'
-        if it.get("live"):
-            links += f'<a class="btn" href="{it["live"]}" target="_blank" rel="noopener">Live Squarespace site</a>'
+        # Live client links removed to protect clients from impersonation scams.
         mock_img = ""
         if it.get("mock_img"):
             mock_img = f'''<div class="conv-mock">
@@ -1816,14 +1815,14 @@ def preview_section(p):
         return f"""<section class="preview"><div class="wrap">
   <div class="label"><span class="eyebrow">Live preview</span><span class="hint">Click to enlarge</span></div>
   <div class="shot" data-zoom="{img(p['shot'],'2500w')}" data-name="{name} \u2014 live site">
-    <div class="bar"><i></i><i></i><i></i><span class="url">{E(p.get('shot_url',''))}</span><span class="z">\u2922 zoom</span></div>
+    <div class="bar"><i></i><i></i><i></i><span class="url">Live website</span><span class="z">\u2922 zoom</span></div>
     <div class="scroller">{imgs}</div>
   </div>
 </div></section>"""
     return f"""<section class="preview"><div class="wrap">
   <div class="label"><span class="eyebrow">Live preview</span><span class="hint">Scroll inside the frame \u00b7 click to enlarge</span></div>
   <div class="shot" data-zoom="{img(p['shot'],'2500w')}" data-name="{name} \u2014 live site">
-    <div class="bar"><i></i><i></i><i></i><span class="url">{E(p.get('shot_url',''))}</span><span class="z">\u2922 zoom</span></div>
+    <div class="bar"><i></i><i></i><i></i><span class="url">Live website</span><span class="z">\u2922 zoom</span></div>
     <div class="scroller"><img loading="lazy" src="{img(p['shot'],'2200w')}" alt="{name} full website screenshot"></div>
   </div>
 </div></section>"""

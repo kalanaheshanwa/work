@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My Plan</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23b8e0d2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1d1c22;
+    --bg2: #24232b;
+    --card: #2a2932;
+    --card2: #31303a;
+    --line: #3b3a45;
+    --text: #ecebf2;
+    --muted: #9d9aab;
+    --mint: #b8e0d2;
+    --lav: #c9c1f0;
+    --peach: #f6c9b0;
+    --butter: #f3e3a6;
+    --rose: #f1b8c4;
+    --sky: #b7d4f0;
+    --r: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(201,193,240,.08), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(184,224,210,.07), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  input, textarea { font: inherit; color: var(--text); }
+  [contenteditable] { outline: none; border-radius: 6px; transition: background .15s; }
+  [contenteditable]:hover { background: rgba(255,255,255,.04); }
+  [contenteditable]:focus { background: rgba(255,255,255,.07); box-shadow: 0 0 0 1px var(--line); }
+  [contenteditable]:empty:before { content: attr(data-ph); color: var(--muted); }
+
+  .wrap { max-width: 1500px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
+
+  /* ---------- HERO (fits one screen) ---------- */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; padding-top: clamp(16px, 3vh, 32px); padding-bottom: 20px; gap: clamp(14px, 2.2vh, 24px); }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .greet { color: var(--muted); font-size: 15px; }
+  .greet b { color: var(--text); font-weight: 500; }
+  .clock { font-family: Fraunces, serif; font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -.02em; }
+  .date { color: var(--muted); margin-top: 6px; }
+  .focus { flex: 1; min-width: 260px; max-width: 560px; text-align: right; }
+  .focus .lbl { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .focus .txt { font-family: Fraunces, serif; font-size: clamp(18px, 1.8vw, 24px); color: var(--butter); margin-top: 4px; display: inline-block; padding: 0 4px; }
+
+  .grid { flex: 1; display: grid; grid-template-columns: 1.05fr 1.15fr 1fr; gap: clamp(12px, 1.4vw, 20px); min-height: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(16px, 1.6vw, 24px); display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .card-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+  .tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .ghost { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 12px; color: var(--muted); }
+  .ghost:hover { color: var(--text); border-color: var(--muted); }
+
+  /* Plan */
+  .plan-title { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; color: var(--mint); }
+  .plan-detail { color: #cfcdd9; margin-top: 10px; white-space: pre-wrap; }
+  .plan-when { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+  .pill { background: var(--card2); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--text); }
+  .plan-when input[type=date] { background: var(--card2); border: 0; border-radius: 999px; padding: 3px 10px; color-scheme: dark; font-size: 13px; }
+
+  .goals { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 12px; overflow: auto; min-height: 0; }
+  .goal { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+  .goal .g-t { font-weight: 500; }
+  .goal .g-p { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { grid-column: 1 / -1; height: 6px; background: var(--card2); border-radius: 99px; overflow: hidden; cursor: pointer; }
+  .bar i { display: block; height: 100%; border-radius: 99px; transition: width .4s; }
+
+  /* Todo */
+  .todo-meta { color: var(--muted); font-size: 13px; }
+  .todo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .todo { display: flex; align-items: center; gap: 12px; background: var(--card2); border-radius: 12px; padding: 12px 14px; transition: transform .35s ease, opacity .35s ease, background .2s; animation: in .35s ease both; }
+  .todo:first-child { background: #393745; box-shadow: inset 3px 0 0 var(--lav); }
+  .todo.out { transform: translateX(30px); opacity: 0; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .check { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--lav); background: transparent; display: grid; place-items: center; padding: 0; }
+  .check:hover { background: rgba(201,193,240,.2); }
+  .check.on { background: var(--mint); border-color: var(--mint); }
+  .check.on:after { content: ""; width: 6px; height: 10px; border: solid #1d1c22; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+  .todo .t { flex: 1; min-width: 0; word-break: break-word; }
+  .todo .acts { display: flex; gap: 2px; opacity: 0; transition: opacity .15s; }
+  .todo:hover .acts { opacity: 1; }
+  .icon { background: none; border: 0; color: var(--muted); padding: 2px 6px; border-radius: 6px; font-size: 14px; }
+  .icon:hover { color: var(--text); background: rgba(255,255,255,.06); }
+  .add-row { display: flex; gap: 8px; margin-top: auto; padding-top: 14px; }
+  .add-row input { flex: 1; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; outline: none; min-width: 0; }
+  .add-row input:focus { border-color: var(--lav); }
+  .btn { background: var(--lav); color: #1d1c22; border: 0; border-radius: 12px; padding: 0 16px; font-weight: 600; }
+  .btn:hover { filter: brightness(1.06); }
+  .empty { color: var(--muted); text-align: center; padding: 26px 10px; border: 1px dashed var(--line); border-radius: 12px; }
+  .queue-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .progress-ring { display: flex; align-items: center; gap: 10px; }
+
+  /* Vehicle */
+  .vehicle { padding: 0; overflow: hidden; }
+  .v-img { flex: 1; min-height: 170px; background: linear-gradient(135deg, #34323e, #26252d); background-size: cover; background-position: center; position: relative; display: grid; place-items: center; cursor: pointer; }
+  .v-img .ph { color: var(--muted); font-size: 13px; text-align: center; }
+  .v-img .ph svg { display: block; margin: 0 auto 8px; opacity: .6; }
+  .v-img:after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(29,28,34,.95), rgba(29,28,34,0) 55%); pointer-events: none; }
+  .v-img .chg { position: absolute; top: 12px; right: 12px; z-index: 2; background: rgba(29,28,34,.6); backdrop-filter: blur(6px); border: 0; border-radius: 999px; padding: 4px 12px; font-size: 12px; opacity: 0; transition: opacity .2s; }
+  .v-img:hover .chg { opacity: 1; }
+  .v-tagline { position: absolute; top: 14px; left: 16px; z-index: 2; }
+  .v-body { padding: 0 clamp(16px,1.6vw,24px) clamp(16px,1.6vw,22px); margin-top: -46px; position: relative; z-index: 2; }
+  .v-name { font-size: clamp(22px, 2vw, 30px); color: var(--peach); }
+  .money { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin: 10px 0 6px; gap: 8px; flex-wrap: wrap; }
+  .money b { color: var(--text); font-weight: 600; }
+  .v-bar { height: 8px; background: var(--card2); border-radius: 99px; overflow: hidden; }
+  .v-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--peach), var(--rose)); border-radius: 99px; transition: width .5s; }
+  .v-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+  .scroll-hint { text-align: center; color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+  .scroll-hint span { display: inline-block; animation: bob 2s infinite; }
+  @keyframes bob { 50% { transform: translateY(4px); } }
+
+  /* ---------- BELOW THE FOLD ---------- */
+  .lower { padding-bottom: 60px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+  .section-title { font-size: 26px; margin: 10px 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+
+  .planner { display: flex; flex-direction: column; }
+  .slot { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; padding: 8px 0; border-bottom: 1px solid #33323c; }
+  .slot:last-child { border-bottom: 0; }
+  .slot .h { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .slot .v { min-height: 26px; padding: 2px 8px; }
+  .slot.now { background: rgba(184,224,210,.06); border-radius: 10px; }
+  .slot.now .h { color: var(--mint); font-weight: 600; }
+  .slot.past .v { color: var(--muted); }
+
+  .stack { display: flex; flex-direction: column; gap: 20px; }
+  .habits { display: flex; flex-direction: column; gap: 8px; }
+  .habit { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; background: var(--card2); }
+  .habit .t { flex: 1; }
+  .habit.done .t { color: var(--muted); text-decoration: line-through; }
+  .donelist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow: auto; }
+  .donelist li { display: flex; gap: 10px; color: var(--muted); font-size: 14px; }
+  .donelist li span:first-child { color: var(--mint); flex: none; font-variant-numeric: tabular-nums; }
+  .donelist li .t { text-decoration: line-through; }
+  textarea.notes { width: 100%; min-height: 160px; resize: vertical; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none; }
+  textarea.notes:focus { border-color: var(--lav); }
+
+  .full { grid-column: 1 / -1; }
+  .goal-edit { display: grid; grid-template-columns: 1fr 120px 140px auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #33323c; }
+  .goal-edit input { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; outline: none; min-width: 0; color-scheme: dark; }
+  .goal-edit input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--mint); }
+  .v-edit { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .v-edit label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+  .v-edit input { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; outline: none; }
+  .footer-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 13px; }
+
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--mint); color: #1d1c22; padding: 10px 18px; border-radius: 999px; font-weight: 600; opacity: 0; transition: all .3s; pointer-events: none; z-index: 50; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+
+  /* Responsive: half-screen browser window */
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .vehicle { grid-column: 1 / -1; flex-direction: row; min-height: 230px; }
+    .vehicle .v-img { flex: 1.2; }
+    .vehicle .v-body { flex: 1; margin-top: 0; padding-top: 20px; display: flex; flex-direction: column; justify-content: center; }
+    .vehicle .v-img:after { background: linear-gradient(to right, transparent 60%, rgba(42,41,50,1)); }
+  }
+  @media (max-width: 760px) {
+    .grid, .lower { grid-template-columns: 1fr; }
+    .vehicle { flex-direction: column; }
+    .vehicle .v-img { min-height: 200px; }
+    .vehicle .v-img:after { background: linear-gradient(to top, rgba(42,41,50,1), transparent 55%); }
+    .vehicle .v-body { margin-top: -30px; padding-top: 0; }
+    .focus { text-align: left; }
+    .hero { min-height: auto; }
+    .goal-edit { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <header class="top">
+      <div>
+        <div class="greet"><span id="greeting">Hello</span>, <b contenteditable data-k="name" data-ph="Your name"></b></div>
+        <div class="clock" id="clock">--:--</div>
+        <div class="date" id="date"></div>
+      </div>
+      <div class="focus">
+        <div class="lbl">Today's focus</div>
+        <div class="txt" contenteditable data-k="focus" data-ph="One thing that matters most today"></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Next plan + goals -->
+      <article class="card">
+        <div class="card-h">
+          <div class="tag"><span class="dot" style="background:var(--mint)"></span>My next plan</div>
+        </div>
+        <h2 class="plan-title" contenteditable data-k="plan.title" data-ph="Write your next big plan"></h2>
+        <div class="plan-detail" contenteditable data-k="plan.detail" data-ph="Why it matters, and the first step"></div>
+        <div class="plan-when">
+          <span>Target</span>
+          <input type="date" id="planDate">
+          <span class="pill" id="planCountdown" hidden></span>
+        </div>
+
+        <div class="goals" id="goals"></div>
+      </article>
+
+      <!-- To-do -->
+      <article class="card">
+        <div class="card-h">
+          <div class="tag"><span class="dot" style="background:var(--lav)"></span>Do next</div>
+          <div class="todo-meta" id="todoMeta"></div>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+        <div class="queue-note" id="queueNote"></div>
+        <form class="add-row" id="addTodo" autocomplete="off">
+          <input id="todoInput" placeholder="Add a task and press Enter">
+          <button class="btn" type="submit">Add</button>
+        </form>
+      </article>
+
+      <!-- Dream vehicle -->
+      <article class="card vehicle">
+        <div class="v-img" id="vImg" title="Click to change photo">
+          <div class="v-tagline tag"><span class="dot" style="background:var(--peach)"></span>Dream vehicle</div>
+          <div class="ph" id="vPh">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 16h18v2H3z"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="17" cy="16.5" r="1.6"/><path d="M5.5 11h13"/></svg>
+            Click to add a photo of your dream vehicle
+          </div>
+          <button class="chg" type="button">Change photo</button>
+        </div>
+        <input type="file" id="vFile" accept="image/*" hidden>
+        <div class="v-body">
+          <h2 class="v-name" contenteditable data-k="vehicle.name" data-ph="Your dream vehicle"></h2>
+          <div class="money"><span>Saved <b id="vSaved"></b></span><span>Goal <b id="vPrice"></b></span></div>
+          <div class="v-bar"><i id="vBar" style="width:0"></i></div>
+          <div class="v-note" id="vNote"></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="scroll-hint"><span>&#8595;</span> Scroll for daily planner &amp; settings</div>
+  </section>
+
+  <!-- ================= BELOW THE FOLD ================= -->
+  <section class="lower">
+    <article class="card planner">
+      <h3 class="section-title">Daily planner</h3>
+      <div class="sub" id="plannerSub">Click a time slot to plan it. Clears itself every morning.</div>
+      <div id="slots"></div>
+    </article>
+
+    <div class="stack">
+      <article class="card">
+        <div class="card-h">
+          <h3 class="section-title" style="margin:0">Daily habits</h3>
+          <span class="todo-meta" id="habitMeta"></span>
+        </div>
+        <div class="sub" style="margin-top:-8px">Tick these off every day. They reset at midnight.</div>
+        <div class="habits" id="habits"></div>
+        <form class="add-row" id="addHabit" autocomplete="off">
+          <input id="habitInput" placeholder="Add a daily habit">
+          <button class="btn" type="submit" style="background:var(--mint)">Add</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h3 class="section-title" style="margin-top:0">Done today</h3>
+        <div class="sub">Everything you finished today.</div>
+        <ul class="donelist" id="doneList"></ul>
+      </article>
+
+      <article class="card">
+        <h3 class="section-title" style="margin-top:0">Notes</h3>
+        <div class="sub">Brain dump. Saves as you type.</div>
+        <textarea class="notes" id="notes" placeholder="Ideas, reminders, anything..."></textarea>
+      </article>
+    </div>
+
+    <article class="card full">
+      <h3 class="section-title" style="margin-top:0">Edit goals</h3>
+      <div class="sub">Drag the slider to update progress. You can also click a goal bar on the top screen to add +10%.</div>
+      <div id="goalEdit"></div>
+      <form class="add-row" id="addGoal" autocomplete="off" style="margin-top:12px">
+        <input id="goalInput" placeholder="Add a new goal">
+        <button class="btn" type="submit" style="background:var(--butter)">Add goal</button>
+      </form>
+    </article>
+
+    <article class="card full">
+      <h3 class="section-title" style="margin-top:0">Dream vehicle details</h3>
+      <div class="sub">Update how much you've saved and the progress bar moves.</div>
+      <div class="v-edit">
+        <label>Price (Rs)<input id="vPriceIn" inputmode="numeric"></label>
+        <label>Saved so far (Rs)<input id="vSavedIn" inputmode="numeric"></label>
+        <label>Target date<input id="vDateIn" type="date" style="color-scheme:dark"></label>
+        <label>Photo link (or click the photo above)<input id="vUrlIn" placeholder="https://..."></label>
+      </div>
+    </article>
+
+    <article class="card full">
+      <h3 class="section-title" style="margin-top:0">Settings &amp; backup</h3>
+      <div class="sub">Everything is saved in this browser only. Download a backup now and then so you never lose it.</div>
+      <div class="footer-tools">
+        <label>Show <input id="perView" type="number" min="1" max="15" style="width:60px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:4px 8px"> tasks at a time</label>
+        <button class="ghost" id="exportBtn" type="button">Download backup</button>
+        <button class="ghost" id="importBtn" type="button">Restore backup</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <button class="ghost" id="clearDone" type="button">Clear done history</button>
+      </div>
+    </article>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var KEY = "kalana-plan-v1";
+  var COLORS = ["var(--mint)", "var(--lav)", "var(--peach)", "var(--butter)", "var(--sky)", "var(--rose)"];
+
+  function uid() { return Math.random().toString(36).slice(2, 9); }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  var defaults = {
+    name: "Kalana",
+    focus: "",
+    plan: { title: "", detail: "", date: "" },
+    goals: [
+      { id: uid(), text: "Click to name your first goal", pct: 20 },
+      { id: uid(), text: "Second goal", pct: 45 },
+      { id: uid(), text: "Third goal", pct: 70 }
+    ],
+    vehicle: { name: "", price: 0, saved: 0, date: "", img: "" },
+    todos: [
+      { id: uid(), text: "Tick me off to see the next task appear" },
+      { id: uid(), text: "Add your real tasks in the box below" },
+      { id: uid(), text: "Hover a task to move it up or delete it" }
+    ],
+    done: [],
+    perView: 5,
+    habits: [],
+    habitLog: { date: today(), ids: [] },
+    planner: { date: today(), slots: {} },
+    notes: ""
+  };
+
+  var S;
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  if (!S) S = JSON.parse(JSON.stringify(defaults));
+  for (var k in defaults) if (S[k] === undefined) S[k] = JSON.parse(JSON.stringify(defaults[k]));
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (e) { toast("Storage full. Try a smaller photo."); }
+  }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function money(n) { return "Rs " + (Number(n) || 0).toLocaleString("en-US"); }
+  function num(v) { return Number(String(v).replace(/[^\d.]/g, "")) || 0; }
+  function getPath(p) { return p.split(".").reduce(function (o, k) { return o && o[k]; }, S); }
+  function setPath(p, v) { var ks = p.split("."), o = S; for (var i = 0; i < ks.length - 1; i++) o = o[ks[i]]; o[ks[ks.length - 1]] = v; }
+  var tt;
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("show"); }, 1800); }
+  function daysTo(d) { if (!d) return null; var a = new Date(today() + "T00:00"), b = new Date(d + "T00:00"); return Math.round((b - a) / 864e5); }
+
+  // Daily resets
+  function dailyReset() {
+    if (S.planner.date !== today()) S.planner = { date: today(), slots: {} };
+    if (S.habitLog.date !== today()) S.habitLog = { date: today(), ids: [] };
+  }
+  dailyReset();
+
+  // ---------- inline editable text ----------
+  document.querySelectorAll("[contenteditable][data-k]").forEach(function (el) {
+    var k = el.getAttribute("data-k");
+    el.textContent = getPath(k) || "";
+    el.addEventListener("input", function () { setPath(k, el.innerText.trim()); save(); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !(k === "plan.detail" && e.shiftKey)) { e.preventDefault(); el.blur(); }
+    });
+    el.addEventListener("paste", function (e) { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text")); });
+  });
+
+  // ---------- clock ----------
+  function tick() {
+    var d = new Date(), h = d.getHours();
+    $("clock").textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    $("date").textContent = d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    $("greeting").textContent = h < 5 ? "Working late" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+    if (S.planner.date !== today() || S.habitLog.date !== today()) { dailyReset(); save(); renderPlanner(); renderHabits(); renderDone(); }
+  }
+  tick(); setInterval(tick, 10000);
+
+  // ---------- plan ----------
+  function renderPlan() {
+    $("planDate").value = S.plan.date || "";
+    var n = daysTo(S.plan.date), c = $("planCountdown");
+    if (n === null) { c.hidden = true; return; }
+    c.hidden = false;
+    c.textContent = n > 0 ? n + " days to go" : n === 0 ? "Today!" : Math.abs(n) + " days past";
+  }
+  $("planDate").addEventListener("change", function () { S.plan.date = this.value; save(); renderPlan(); });
+
+  // ---------- goals ----------
+  function renderGoals() {
+    $("goals").innerHTML = S.goals.length ? S.goals.map(function (g, i) {
+      var col = COLORS[i % COLORS.length];
+      return '<div class="goal"><span class="g-t">' + esc(g.text) + '</span><span class="g-p">' + g.pct + '%</span>' +
+        '<div class="bar" data-id="' + g.id + '" title="Click to add 10%"><i style="width:' + g.pct + '%;background:' + col + '"></i></div></div>';
+    }).join("") : '<div class="empty">No goals yet. Scroll down to add one.</div>';
+    $("goalEdit").innerHTML = S.goals.map(function (g) {
+      return '<div class="goal-edit" data-id="' + g.id + '">' +
+        '<input class="ge-t" value="' + esc(g.text) + '">' +
+        '<input class="ge-p" type="range" min="0" max="100" step="5" value="' + g.pct + '">' +
+        '<span class="todo-meta">' + g.pct + '% complete</span>' +
+        '<button class="icon ge-d" type="button" title="Delete">&#10005;</button></div>';
+    }).join("");
+  }
+  function goal(id) { return S.goals.find(function (g) { return g.id === id; }); }
+  $("goals").addEventListener("click", function (e) {
+    var b = e.target.closest(".bar"); if (!b) return;
+    var g = goal(b.dataset.id); g.pct = g.pct >= 100 ? 0 : Math.min(100, g.pct + 10);
+    save(); renderGoals(); if (g.pct === 100) toast("Goal reached! " + g.text);
+  });
+  $("goalEdit").addEventListener("input", function (e) {
+    var row = e.target.closest(".goal-edit"); if (!row) return; var g = goal(row.dataset.id);
+    if (e.target.classList.contains("ge-t")) { g.text = e.target.value; }
+    if (e.target.classList.contains("ge-p")) { g.pct = Number(e.target.value); row.querySelector(".todo-meta").textContent = g.pct + "% complete"; }
+    save();
+    var tmp = $("goalEdit"); var keep = document.activeElement;
+    // refresh top cards without rebuilding editor
+    $("goals").innerHTML = S.goals.map(function (g, i) {
+      return '<div class="goal"><span class="g-t">' + esc(g.text) + '</span><span class="g-p">' + g.pct + '%</span><div class="bar" data-id="' + g.id + '" title="Click to add 10%"><i style="width:' + g.pct + '%;background:' + COLORS[i % COLORS.length] + '"></i></div></div>';
+    }).join("");
+  });
+  $("goalEdit").addEventListener("click", function (e) {
+    if (!e.target.classList.contains("ge-d")) return;
+    var id = e.target.closest(".goal-edit").dataset.id;
+    S.goals = S.goals.filter(function (g) { return g.id !== id; }); save(); renderGoals();
+  });
+  $("addGoal").addEventListener("submit", function (e) {
+    e.preventDefault(); var v = $("goalInput").value.trim(); if (!v) return;
+    S.goals.push({ id: uid(), text: v, pct: 0 }); $("goalInput").value = ""; save(); renderGoals();
+  });
+
+  // ---------- todos ----------
+  function doneToday() { return S.done.filter(function (d) { return d.at.slice(0, 10) === today(); }); }
+  function renderTodos() {
+    var show = S.todos.slice(0, S.perView);
+    $("todoList").innerHTML = show.length ? show.map(function (t) {
+      return '<li class="todo" data-id="' + t.id + '"><button class="check" type="button" title="Done"></button>' +
+        '<span class="t">' + esc(t.text) + '</span>' +
+        '<span class="acts"><button class="icon up" type="button" title="Move to top">&#8593;</button>' +
+        '<button class="icon del" type="button" title="Delete">&#10005;</button></span></li>';
+    }).join("") : '<li class="empty">All clear. Add your next task below.</li>';
+    var waiting = S.todos.length - show.length;
+    $("queueNote").textContent = waiting > 0 ? "+ " + waiting + " more waiting in line" : "";
+    $("todoMeta").textContent = doneToday().length + " done today";
+  }
+  $("todoList").addEventListener("click", function (e) {
+    var li = e.target.closest(".todo"); if (!li) return; var id = li.dataset.id;
+    var idx = S.todos.findIndex(function (t) { return t.id === id; }); if (idx < 0) return;
+    if (e.target.closest(".check")) {
+      e.target.closest(".check").classList.add("on"); li.classList.add("out");
+      var t = S.todos.splice(idx, 1)[0];
+      S.done.unshift({ id: t.id, text: t.text, at: new Date().toISOString().slice(0, 10) + "T" + new Date().toTimeString().slice(0, 5) });
+      S.done = S.done.slice(0, 300); save();
+      setTimeout(function () { renderTodos(); renderDone(); }, 320);
+      if (!S.todos.length) toast("Everything done. Nice work!");
+    } else if (e.target.closest(".up")) {
+      S.todos.unshift(S.todos.splice(idx, 1)[0]); save(); renderTodos();
+    } else if (e.target.closest(".del")) {
+      S.todos.splice(idx, 1); save(); renderTodos();
+    }
+  });
+  $("todoList").addEventListener("dblclick", function (e) {
+    var span = e.target.closest(".t"); if (!span) return;
+    var id = span.closest(".todo").dataset.id, t = S.todos.find(function (x) { return x.id === id; });
+    span.contentEditable = true; span.focus();
+    span.onblur = function () { t.text = span.innerText.trim() || t.text; save(); renderTodos(); };
+    span.onkeydown = function (ev) { if (ev.key === "Enter") { ev.preventDefault(); span.blur(); } };
+  });
+  $("addTodo").addEventListener("submit", function (e) {
+    e.preventDefault(); var v = $("todoInput").value.trim(); if (!v) return;
+    S.todos.push({ id: uid(), text: v }); $("todoInput").value = ""; save(); renderTodos();
+  });
+
+  function renderDone() {
+    var d = doneToday();
+    $("doneList").innerHTML = d.length ? d.map(function (x) { return '<li><span>' + x.at.slice(11, 16) + '</span><span class="t">' + esc(x.text) + '</span></li>'; }).join("") : '<li>Nothing yet today.</li>';
+    $("todoMeta").textContent = d.length + " done today";
+  }
+
+  // ---------- vehicle ----------
+  function renderVehicle() {
+    var v = S.vehicle, pct = v.price ? Math.min(100, Math.round(v.saved / v.price * 100)) : 0;
+    $("vSaved").textContent = money(v.saved);
+    $("vPrice").textContent = v.price ? money(v.price) : "set below";
+    $("vBar").style.width = pct + "%";
+    var n = daysTo(v.date), bits = [];
+    if (v.price) bits.push(pct + "% there" + (v.price > v.saved ? ", " + money(v.price - v.saved) + " to go" : ""));
+    if (n !== null) bits.push(n > 0 ? n + " days to target" : n === 0 ? "Target day is today" : "Target date passed");
+    $("vNote").textContent = bits.join(" · ") || "Scroll down to set the price and savings.";
+    if (v.img) { $("vImg").style.backgroundImage = 'url("' + v.img.replace(/"/g, "%22") + '")'; $("vPh").hidden = true; }
+    else { $("vImg").style.backgroundImage = ""; $("vPh").hidden = false; }
+    $("vPriceIn").value = v.price ? Number(v.price).toLocaleString("en-US") : "";
+    $("vSavedIn").value = v.saved ? Number(v.saved).toLocaleString("en-US") : "";
+    $("vDateIn").value = v.date || "";
+    $("vUrlIn").value = v.img && v.img.indexOf("data:") !== 0 ? v.img : "";
+  }
+  $("vImg").addEventListener("click", function () { $("vFile").click(); });
+  $("vFile").addEventListener("change", function () {
+    var f = this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1400, s = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement("canvas"); c.width = img.width * s; c.height = img.height * s;
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        S.vehicle.img = c.toDataURL("image/jpeg", 0.82); save(); renderVehicle(); toast("Photo saved");
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(f); this.value = "";
+  });
+  $("vPriceIn").addEventListener("change", function () { S.vehicle.price = num(this.value); save(); renderVehicle(); });
+  $("vSavedIn").addEventListener("change", function () { S.vehicle.saved = num(this.value); save(); renderVehicle(); });
+  $("vDateIn").addEventListener("change", function () { S.vehicle.date = this.value; save(); renderVehicle(); });
+  $("vUrlIn").addEventListener("change", function () { S.vehicle.img = this.value.trim(); save(); renderVehicle(); });
+
+  // ---------- planner ----------
+  function renderPlanner() {
+    var h = new Date().getHours(), out = "";
+    for (var i = 5; i <= 23; i++) {
+      var key = String(i).padStart(2, "0");
+      var label = (i % 12 || 12) + (i < 12 ? " am" : " pm");
+      var cls = i === h ? " now" : i < h ? " past" : "";
+      out += '<div class="slot' + cls + '"><span class="h">' + label + '</span><div class="v" contenteditable data-slot="' + key + '" data-ph="">' + esc(S.planner.slots[key] || "") + '</div></div>';
+    }
+    $("slots").innerHTML = out;
+  }
+  $("slots").addEventListener("input", function (e) {
+    var k = e.target.dataset.slot; if (!k) return; S.planner.slots[k] = e.target.innerText.trim(); save();
+  });
+  $("slots").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.target.blur(); } });
+  setInterval(function () { if (!$("slots").contains(document.activeElement)) renderPlanner(); }, 60000);
+
+  // ---------- habits ----------
+  function renderHabits() {
+    var ids = S.habitLog.ids;
+    $("habits").innerHTML = S.habits.length ? S.habits.map(function (h) {
+      var on = ids.indexOf(h.id) > -1;
+      return '<div class="habit' + (on ? " done" : "") + '" data-id="' + h.id + '"><button class="check' + (on ? " on" : "") + '" type="button"></button><span class="t">' + esc(h.text) + '</span><button class="icon del" type="button" title="Delete">&#10005;</button></div>';
+    }).join("") : '<div class="empty">e.g. Check Upwork, Gym, Read 20 minutes</div>';
+    $("habitMeta").textContent = S.habits.length ? ids.filter(function (i) { return S.habits.some(function (h) { return h.id === i; }); }).length + " / " + S.habits.length : "";
+  }
+  $("habits").addEventListener("click", function (e) {
+    var row = e.target.closest(".habit"); if (!row) return; var id = row.dataset.id;
+    if (e.target.closest(".del")) { S.habits = S.habits.filter(function (h) { return h.id !== id; }); }
+    else if (e.target.closest(".check")) {
+      var i = S.habitLog.ids.indexOf(id); if (i > -1) S.habitLog.ids.splice(i, 1); else S.habitLog.ids.push(id);
+    } else return;
+    save(); renderHabits();
+  });
+  $("addHabit").addEventListener("submit", function (e) {
+    e.preventDefault(); var v = $("habitInput").value.trim(); if (!v) return;
+    S.habits.push({ id: uid(), text: v }); $("habitInput").value = ""; save(); renderHabits();
+  });
+
+  // ---------- notes & settings ----------
+  $("notes").value = S.notes || "";
+  $("notes").addEventListener("input", function () { S.notes = this.value; save(); });
+  $("perView").value = S.perView;
+  $("perView").addEventListener("change", function () { S.perView = Math.max(1, Math.min(15, Number(this.value) || 5)); save(); renderTodos(); });
+  $("clearDone").addEventListener("click", function () { S.done = []; save(); renderDone(); renderTodos(); toast("Done history cleared"); });
+  $("exportBtn").addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: "application/json" }));
+    a.download = "my-plan-backup-" + today() + ".json"; a.click();
+  });
+  $("importBtn").addEventListener("click", function () { $("importFile").click(); });
+  $("importFile").addEventListener("change", function () {
+    var f = this.files[0]; if (!f) return; var r = new FileReader();
+    r.onload = function () {
+      try { var d = JSON.parse(r.result); if (!d || !d.todos) throw 0; localStorage.setItem(KEY, JSON.stringify(d)); location.reload(); }
+      catch (e) { toast("That file isn't a valid backup"); }
+    };
+    r.readAsText(f);
+  });
+
+  renderPlan(); renderGoals(); renderTodos(); renderDone(); renderVehicle(); renderPlanner(); renderHabits();
+})();
+</script>
+</body>
+</html>
